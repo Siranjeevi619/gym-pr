@@ -1,0 +1,3260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Zfit – Gym, Fitness & Play Park Equipments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== RESET & BASE ========== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        background: #0a0a0a;
+        color: #f0f0f0;
+        font-family: "Barlow", sans-serif;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* ========== CSS VARIABLES ========== */
+      :root {
+        --red: #c00000;
+        --red-bright: #e00000;
+        --red-glow: rgba(192, 0, 0, 0.5);
+        --white: #ffffff;
+        --black: #000000;
+        --bg: #0a0a0a;
+        --bg2: #111111;
+        --bg3: #181818;
+        --border: #222;
+        --text: #f0f0f0;
+        --muted: #888;
+        --wa: #25d366;
+      }
+
+      /* ========== TYPOGRAPHY ========== */
+      h1,
+      h2,
+      h3,
+      .heading {
+        font-family: "Bebas Neue", sans-serif;
+        letter-spacing: 0.03em;
+      }
+      .subheading {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ========== SCROLLBAR ========== */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--red);
+        border-radius: 2px;
+      }
+
+      /* ========== UTILITY ========== */
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .section {
+        padding: 80px 0;
+      }
+      .section-sm {
+        padding: 48px 0;
+      }
+      .page {
+        display: none;
+        animation: fadeIn 0.4s ease;
+      }
+      .page.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .red {
+        color: var(--red);
+      }
+      .tag {
+        display: inline-block;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--red);
+        border: 1px solid var(--red);
+        padding: 3px 10px;
+        border-radius: 2px;
+        margin-bottom: 12px;
+      }
+
+      /* ========== BUTTONS ========== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 28px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        border-radius: 3px;
+        transition: all 0.25s;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn-red {
+        background: var(--red);
+        color: #fff;
+      }
+      .btn-red:hover {
+        background: var(--red-bright);
+        box-shadow: 0 0 24px var(--red-glow);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: #fff;
+        border: 2px solid #fff;
+      }
+      .btn-outline:hover {
+        background: #fff;
+        color: #000;
+        transform: translateY(-2px);
+      }
+      .btn-wa {
+        background: var(--wa);
+        color: #fff;
+      }
+      .btn-wa:hover {
+        background: #20c55a;
+        box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+        transform: translateY(-2px);
+      }
+      .btn-call {
+        background: transparent;
+        color: #fff;
+        border: 2px solid var(--red);
+      }
+      .btn-call:hover {
+        background: var(--red);
+        box-shadow: 0 0 20px var(--red-glow);
+        transform: translateY(-2px);
+      }
+      .pulse {
+        animation: pulse 2.2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 var(--red-glow);
+        }
+        50% {
+          box-shadow: 0 0 0 10px transparent;
+        }
+      }
+
+      /* ========== NAV ========== */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #1a1a1a;
+        transition: all 0.3s;
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+        gap: 16px;
+      }
+      .logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.7rem;
+        color: #fff;
+        cursor: pointer;
+        text-decoration: none;
+        line-height: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .logo span {
+        font-family: "Barlow", sans-serif;
+        font-size: 0.55rem;
+        font-weight: 300;
+        letter-spacing: 0.3em;
+        color: var(--red);
+        text-transform: uppercase;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2px;
+        align-items: center;
+      }
+      .nav-links a {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 2px;
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+      .nav-links a:hover,
+      .nav-links a.active-link {
+        color: #fff;
+      }
+      .nav-links a.active-link {
+        color: var(--red);
+      }
+      .nav-cta {
+        display: flex;
+        gap: 8px;
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 8px;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #fff;
+        transition: all 0.3s;
+      }
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: #0d0d0d;
+        border-bottom: 1px solid #222;
+        padding: 20px 24px;
+        z-index: 999;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #ccc;
+        text-decoration: none;
+        padding: 12px 0;
+        border-bottom: 1px solid #1a1a1a;
+      }
+
+      /* ========== HERO ========== */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 66px;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #000 0%, #0d0000 40%, #1a0000 100%);
+        z-index: 0;
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(192, 0, 0, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(192, 0, 0, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 1;
+      }
+      .hero-accent {
+        position: absolute;
+        right: -100px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(192, 0, 0, 0.18) 0%,
+          transparent 70%
+        );
+        z-index: 1;
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 780px;
+      }
+      .hero-eyebrow {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        color: var(--red);
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero-eyebrow::after {
+        content: "";
+        flex: 1;
+        max-width: 60px;
+        height: 1px;
+        background: var(--red);
+      }
+      .hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(4.5rem, 10vw, 9rem);
+        line-height: 0.92;
+        color: #fff;
+        margin-bottom: 24px;
+      }
+      .hero h1 em {
+        color: var(--red);
+        font-style: normal;
+      }
+      .hero p {
+        font-size: 1.15rem;
+        font-weight: 300;
+        color: #bbb;
+        max-width: 520px;
+        line-height: 1.7;
+        margin-bottom: 40px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 48px;
+        margin-top: 64px;
+        padding-top: 40px;
+        border-top: 1px solid #1e1e1e;
+      }
+      .stat-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.8rem;
+        color: var(--red);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.75rem;
+        font-weight: 300;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+
+      /* ========== SECTION HEADER ========== */
+      .sec-header {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .sec-header h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        color: #fff;
+        margin-bottom: 12px;
+      }
+      .sec-header p {
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 300;
+        max-width: 480px;
+        margin: 0 auto;
+        line-height: 1.7;
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .divider-line {
+        width: 40px;
+        height: 1px;
+        background: var(--red);
+      }
+      .divider-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--red);
+        border-radius: 50%;
+      }
+
+      /* ========== CATEGORY CARDS ========== */
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+      .cat-card {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        aspect-ratio: 4/3;
+        background: #111;
+      }
+      .cat-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(0, 0, 0, 0.3) 60%,
+          transparent 100%
+        );
+        z-index: 1;
+        transition: opacity 0.3s;
+      }
+      .cat-card:hover::before {
+        opacity: 0.6;
+      }
+      .cat-icon {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        z-index: 0;
+        transition: transform 0.4s ease;
+        filter: grayscale(0.3);
+      }
+      .cat-card:hover .cat-icon {
+        transform: scale(1.08);
+      }
+      .cat-card-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        padding: 24px;
+        transform: translateY(8px);
+        transition: transform 0.3s;
+      }
+      .cat-card:hover .cat-card-body {
+        transform: translateY(0);
+      }
+      .cat-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.6rem;
+        color: #fff;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .cat-count {
+        font-size: 0.75rem;
+        font-weight: 300;
+        color: var(--red);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .cat-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-top: 10px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .cat-card:hover .cat-arrow {
+        opacity: 1;
+      }
+      .cat-bg {
+        position: absolute;
+        inset: 0;
+        background: var(--bg2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ========== PRODUCT GRID ========== */
+      .prod-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      .prod-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .prod-card:hover {
+        border-color: #2a2a2a;
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+      .prod-card:hover .prod-img-wrap img {
+        transform: scale(1.06);
+      }
+      .prod-img-wrap {
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        background: #111;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .prod-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .prod-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        background: linear-gradient(135deg, #111, #1a0000);
+      }
+      .prod-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: var(--red);
+        color: #fff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 2px;
+      }
+      .prod-body {
+        padding: 20px;
+      }
+      .prod-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: #fff;
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+      .prod-desc {
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+      .prod-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .prod-actions .btn {
+        font-size: 0.75rem;
+        padding: 9px 14px;
+        flex: 1;
+        justify-content: center;
+        min-width: 120px;
+      }
+
+      /* ========== PAGE HERO ========== */
+      .page-hero {
+        padding: 120px 0 60px;
+        background: linear-gradient(to bottom, #0d0000, var(--bg));
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(192, 0, 0, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(192, 0, 0, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .page-hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-bottom: 16px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .breadcrumb a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .breadcrumb a:hover {
+        color: var(--red);
+      }
+      .breadcrumb .sep {
+        color: #333;
+      }
+      .page-hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        color: #fff;
+        margin-bottom: 12px;
+        line-height: 1;
+      }
+      .page-hero p {
+        font-size: 1rem;
+        font-weight: 300;
+        color: #888;
+        max-width: 500px;
+      }
+
+      /* ========== WHY CHOOSE US ========== */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+      }
+      .why-card {
+        background: var(--bg2);
+        padding: 40px 28px;
+        border-left: 3px solid var(--red);
+        transition: background 0.3s;
+      }
+      .why-card:hover {
+        background: var(--bg3);
+      }
+      .why-icon {
+        font-size: 2.2rem;
+        margin-bottom: 16px;
+      }
+      .why-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #fff;
+        margin-bottom: 10px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .why-text {
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* ========== CTA BANNER ========== */
+      .cta-banner {
+        background: linear-gradient(135deg, var(--red) 0%, #800000 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 80px 0;
+      }
+      .cta-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .cta-banner-inner {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      .cta-banner h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        color: #fff;
+        margin-bottom: 12px;
+      }
+      .cta-banner p {
+        color: rgba(255, 255, 255, 0.75);
+        font-weight: 300;
+        margin-bottom: 36px;
+        font-size: 1.05rem;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ========== FOOTER ========== */
+      footer {
+        background: #000;
+        border-top: 1px solid #181818;
+        padding: 60px 0 30px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand .logo {
+        font-size: 2rem;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .footer-brand p {
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 260px;
+        margin-bottom: 20px;
+      }
+      .footer-social {
+        display: flex;
+        gap: 10px;
+      }
+      .soc-btn {
+        width: 36px;
+        height: 36px;
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .soc-btn:hover {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .footer-col h4 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        color: var(--red);
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .footer-col a {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: var(--muted);
+        text-decoration: none;
+        margin-bottom: 10px;
+        transition: color 0.2s;
+        cursor: pointer;
+      }
+      .footer-col a:hover {
+        color: #fff;
+      }
+      .footer-bottom {
+        border-top: 1px solid #111;
+        padding-top: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: gap;
+        gap: 12px;
+      }
+      .footer-bottom p {
+        font-size: 0.78rem;
+        color: #444;
+        font-weight: 300;
+      }
+
+      /* ========== FLOATING BUTTONS ========== */
+      .float-wa {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 900;
+        width: 56px;
+        height: 56px;
+        background: var(--wa);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        animation: float-pulse 2.5s infinite;
+      }
+      .float-wa:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
+      }
+      .float-wa svg {
+        width: 26px;
+        height: 26px;
+        fill: #fff;
+      }
+      @keyframes float-pulse {
+        0%,
+        100% {
+          box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        }
+        50% {
+          box-shadow: 0 4px 32px rgba(37, 211, 102, 0.7);
+        }
+      }
+      .float-call {
+        position: fixed;
+        bottom: 90px;
+        right: 24px;
+        z-index: 900;
+        width: 48px;
+        height: 48px;
+        background: var(--red);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px var(--red-glow);
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: none;
+      }
+      .float-call:hover {
+        transform: scale(1.1);
+      }
+      .float-call svg {
+        width: 22px;
+        height: 22px;
+        fill: #fff;
+      }
+
+      /* ========== PRODUCT DETAIL ========== */
+      .prod-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .prod-gallery {
+        position: sticky;
+        top: 86px;
+      }
+      .prod-main-img {
+        aspect-ratio: 1;
+        background: #111;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+      .prod-main-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .prod-thumbs {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .prod-thumb {
+        width: 72px;
+        height: 72px;
+        background: #111;
+        border: 2px solid transparent;
+        border-radius: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: border-color 0.2s;
+      }
+      .prod-thumb.active {
+        border-color: var(--red);
+      }
+      .prod-info h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1;
+        margin-bottom: 16px;
+      }
+      .prod-info .prod-cat {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        color: var(--red);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .prod-info .prod-long-desc {
+        font-size: 0.95rem;
+        font-weight: 300;
+        color: #aaa;
+        line-height: 1.8;
+        margin-bottom: 28px;
+        border-left: 2px solid var(--red);
+        padding-left: 16px;
+      }
+      .features-list {
+        margin-bottom: 28px;
+      }
+      .features-list li {
+        font-size: 0.9rem;
+        font-weight: 300;
+        color: #bbb;
+        line-height: 1.7;
+        padding: 8px 0;
+        border-bottom: 1px solid #1a1a1a;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        list-style: none;
+      }
+      .features-list li::before {
+        content: "▸";
+        color: var(--red);
+        flex-shrink: 0;
+      }
+      .specs-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 28px;
+      }
+      .specs-table td {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #1a1a1a;
+      }
+      .specs-table td:first-child {
+        color: var(--muted);
+        font-weight: 300;
+        width: 40%;
+      }
+      .specs-table td:last-child {
+        color: #fff;
+        font-weight: 600;
+      }
+      .prod-cta-box {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .prod-cta-box p {
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-align: center;
+        font-weight: 300;
+      }
+
+      /* ========== FEATURED SECTION ========== */
+      .featured-scroll {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding-bottom: 16px;
+        scroll-snap-type: x mandatory;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .featured-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      .featured-scroll .prod-card {
+        min-width: 280px;
+        scroll-snap-align: start;
+      }
+
+      /* ========== CATEGORY PAGE HEADER ========== */
+      .cat-page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .cat-page-header h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        color: #fff;
+      }
+      .prod-count {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      /* ========== CONTACT BAR ========== */
+      .contact-bar {
+        background: #111;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+      }
+      .contact-bar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        color: var(--muted);
+        font-weight: 300;
+      }
+      .contact-bar a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .contact-bar a:hover {
+        color: var(--red);
+      }
+
+      /* ========== RESPONSIVE ========== */
+      @media (max-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .cat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .why-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .prod-detail {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .prod-gallery {
+          position: static;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero h1 {
+          font-size: clamp(3.5rem, 15vw, 6rem);
+        }
+        .hero-stats {
+          gap: 28px;
+          flex-wrap: wrap;
+        }
+        .cat-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .float-call {
+          display: flex;
+        }
+        .contact-bar-inner {
+          flex-direction: column;
+          gap: 6px;
+          text-align: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .cat-grid {
+          grid-template-columns: 1fr;
+        }
+        .prod-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CONTACT BAR -->
+    <div class="contact-bar">
+      <div class="container">
+        <div class="contact-bar-inner">
+          <span
+            >🏋️ Zfit – Premium Gym & Play Park Equipments | Trusted by 500+
+            Clients</span
+          >
+          <div style="display: flex; gap: 20px">
+            <a href="tel:+919999999999">📞 +91 99999 99999</a>
+            <a href="https://wa.me/919999999999" target="_blank"
+              >💬 WhatsApp Us</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVBAR MENU (3 DOTS) -->
+    <div class="top-menu">
+      <div class="menu-icon" onclick="toggleMenu()">&#8942;</div>
+
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+
+    <style>
+      .top-menu {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+
+      .menu-icon {
+        font-size: 26px;
+        color: white;
+        cursor: pointer;
+      }
+
+      .dropdown-menu {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 35px;
+        background: black;
+        border: 1px solid #333;
+        border-radius: 6px;
+        min-width: 150px;
+      }
+
+      .dropdown-menu a {
+        display: block;
+        padding: 10px;
+        color: white;
+        text-decoration: none;
+      }
+
+      .dropdown-menu a:hover {
+        background: red;
+      }
+    </style>
+
+    <nav>
+      <div class="container">
+        <div class="nav-inner">
+          <a class="logo" onclick="navigate('home')" href="#">
+            ZFIT
+            <span> GYM,FITNESS & PLAY PARK EQUIPMENTS</span>
+          </a>
+
+          <div class="nav-links">
+            <a href="#" onclick="navigate('home')" data-page="home">Home</a>
+            <a href="#" onclick="navigate('commercial')" data-page="commercial"
+              >Commercial Gym</a
+            >
+            <a
+              href="#"
+              onclick="navigate('home-fitness')"
+              data-page="home-fitness"
+              >Home Fitness</a
+            >
+            <a
+              href="#"
+              onclick="navigate('accessories')"
+              data-page="accessories"
+              >Accessories</a
+            >
+            <a href="#" onclick="navigate('play-park')" data-page="play-park"
+              >Play Park</a
+            >
+            <a href="#" onclick="navigate('soft-play')" data-page="soft-play"
+              >Soft Play</a
+            >
+            <a href="#" onclick="navigate('outdoor')" data-page="outdoor"
+              >Outdoor</a
+            >
+          </div>
+
+          <div class="nav-cta">
+            <a
+              href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20Zfit%20Equipment.%20Please%20share%20details."
+              target="_blank"
+              class="btn btn-wa pulse"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"
+                />
+              </svg>
+              WhatsApp Now
+            </a>
+            <a href="tel:+919999999999" class="btn btn-outline">📞 Call Now</a>
+          </div>
+
+          <div class="hamburger" onclick="toggleMobile()">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById("dropdownMenu");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+      }
+
+      window.onclick = function (e) {
+        if (!e.target.closest(".top-menu")) {
+          document.getElementById("dropdownMenu").style.display = "none";
+        }
+      };
+    </script>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a
+        href="#"
+        onclick="
+          navigate('home');
+          toggleMobile();
+        "
+        >Home</a
+      >
+      <a
+        href="#"
+        onclick="
+          navigate('commercial');
+          toggleMobile();
+        "
+        >Commercial Gym Equipment</a
+      >
+      <a
+        href="#"
+        onclick="
+          navigate('home-fitness');
+          toggleMobile();
+        "
+        >Home Fitness</a
+      >
+      <a
+        href="#"
+        onclick="
+          navigate('accessories');
+          toggleMobile();
+        "
+        >Accessories</a
+      >
+      <a
+        href="#"
+        onclick="
+          navigate('play-park');
+          toggleMobile();
+        "
+        >Play Park Equipment</a
+      >
+      <a
+        href="#"
+        onclick="
+          navigate('soft-play');
+          toggleMobile();
+        "
+        >Soft Play</a
+      >
+      <a
+        href="#"
+        onclick="
+          navigate('outdoor');
+          toggleMobile();
+        "
+        >Outdoor Fitness</a
+      >
+      <div
+        style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap"
+      ></div>
+    </div>
+
+    <!-- ============================
+     PAGES
+     ============================ -->
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-accent"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-eyebrow">Premium Equipment</div>
+            <style>
+              .hero-title-img {
+                width: 100%;
+                text-align: left; /* change to center if needed */
+              }
+              .hero-title-img img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+              }
+            </style>
+            <div class="hero-title-img">
+              <img src="zfitimage.jpeg" alt="Build Strength Build Power" />
+            </div>
+            <p>
+              Premium Gym & Play Equipment for Home & Commercial Use. Quality
+              you can feel. Performance that lasts.
+            </p>
+            <div class="hero-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20Zfit%20Equipment.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa pulse"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp Now
+              </a>
+              <a href="tel:+919999999999" class="btn btn-outline"
+                >📞 Call Now</a
+              >
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Happy Clients</div>
+              </div>
+              <div>
+                <div class="stat-num">6+</div>
+                <div class="stat-label">Categories</div>
+              </div>
+              <div>
+                <div class="stat-num">50+</div>
+                <div class="stat-label">Products</div>
+              </div>
+              <div>
+                <div class="stat-num">10+</div>
+                <div class="stat-label">Years Experience</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="section" style="padding-top: 60px">
+        <div class="container">
+          <div class="sec-header">
+            <div class="divider">
+              <div class="divider-line"></div>
+              <div class="divider-dot"></div>
+              <div class="divider-line"></div>
+            </div>
+            <h2>Our <span class="red">Categories</span></h2>
+            <p>
+              Everything you need — from commercial gym machines to children's
+              play park equipment
+            </p>
+          </div>
+          <div class="cat-grid">
+            <div class="cat-card" onclick="navigate('commercial')">
+              <div class="cat-bg">
+                <img
+                  src="images/commercialgym-sub.jpg"
+                  alt="Category Image"
+                  class="cat-img"
+                />
+              </div>
+
+              <style>
+                .cat-bg {
+                  width: 100%;
+                  height: 200px;
+                  overflow: hidden;
+                  position: relative;
+                }
+
+                .cat-img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover; /* makes image fit nicely */
+                  display: block;
+                }
+              </style>
+              <div class="cat-card-body">
+                <span class="cat-name">Commercial Gym</span>
+                <span class="cat-count">8 Products</span>
+                <div class="cat-arrow">Explore ▸</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigate('home-fitness')">
+              <div class="cat-bg">
+                <img
+                  src="images/homefitness-sub.jpeg"
+                  alt="Category Image"
+                  class="cat-img"
+                />
+              </div>
+
+              <style>
+                .cat-bg {
+                  width: 100%;
+                  height: 200px;
+                  overflow: hidden;
+                  position: relative;
+                }
+
+                .cat-img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover; /* makes image fit nicely */
+                  display: block;
+                }
+              </style>
+              <div class="cat-card-body">
+                <span class="cat-name">Home Fitness</span>
+                <span class="cat-count">6 Products</span>
+                <div class="cat-arrow">Explore ▸</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigate('accessories')">
+              <div class="cat-bg">
+                <img
+                  src="images/homefitnessaccessories-sub.jpg"
+                  alt="Category Image"
+                  class="cat-img"
+                />
+              </div>
+
+              <style>
+                .cat-bg {
+                  width: 100%;
+                  height: 200px;
+                  overflow: hidden;
+                  position: relative;
+                }
+
+                .cat-img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover; /* makes image fit nicely */
+                  display: block;
+                }
+              </style>
+              <div class="cat-card-body">
+                <span class="cat-name">Accessories</span>
+                <span class="cat-count">8 Products</span>
+                <div class="cat-arrow">Explore ▸</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigate('play-park')">
+              <div class="cat-bg">
+                <img
+                  src="images/playpark-sub.jpg"
+                  alt="Category Image"
+                  class="cat-img"
+                />
+              </div>
+              <style>
+                .cat-bg {
+                  width: 100%;
+                  height: 200px;
+                  overflow: hidden;
+                  position: relative;
+                }
+
+                .cat-img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover; /* makes image fit nicely */
+                  display: block;
+                }
+              </style>
+              <div class="cat-card-body">
+                <span class="cat-name">Play Park</span>
+                <span class="cat-count">5 Products</span>
+                <div class="cat-arrow">Explore ▸</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigate('soft-play')">
+              <div class="cat-bg">
+                <img
+                  src="images/softplay-sub.jpg"
+                  alt="Category Image"
+                  class="cat-img"
+                />
+              </div>
+              <style>
+                .cat-bg {
+                  width: 100%;
+                  height: 200px;
+                  overflow: hidden;
+                  position: relative;
+                }
+
+                .cat-img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover; /* makes image fit nicely */
+                  display: block;
+                }
+              </style>
+              <div class="cat-card-body">
+                <span class="cat-name">Soft Play</span>
+                <span class="cat-count">5 Products</span>
+                <div class="cat-arrow">Explore ▸</div>
+              </div>
+            </div>
+            <div class="cat-card" onclick="navigate('outdoor')">
+              <div class="cat-bg">
+                <img
+                  src="images/outdoorfitness-sub.jpg"
+                  alt="Category Image"
+                  class="cat-img"
+                />
+              </div>
+              <style>
+                .cat-bg {
+                  width: 100%;
+                  height: 200px;
+                  overflow: hidden;
+                  position: relative;
+                }
+
+                .cat-img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover; /* makes image fit nicely */
+                  display: block;
+                }
+              </style>
+              <div class="cat-card-body">
+                <span class="cat-name">Outdoor Fitness</span>
+                <span class="cat-count">6 Products</span>
+                <div class="cat-arrow">Explore ▸</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS -->
+      <section class="section" style="background: var(--bg2); padding: 60px 0">
+        <div class="container">
+          <div class="sec-header">
+            <div class="divider">
+              <div class="divider-line"></div>
+              <div class="divider-dot"></div>
+              <div class="divider-line"></div>
+            </div>
+            <h2>Featured <span class="red">Products</span></h2>
+            <p>
+              Top-selling equipment trusted by gyms, parks & homes across India
+            </p>
+          </div>
+          <div class="featured-scroll" id="featuredScroll"></div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US -->
+      <section class="section">
+        <div class="container">
+          <div class="sec-header">
+            <div class="divider">
+              <div class="divider-line"></div>
+              <div class="divider-dot"></div>
+              <div class="divider-line"></div>
+            </div>
+            <h2>Why Choose <span class="red">Zfit</span></h2>
+            <p>
+              We don't just sell equipment. We build fitness spaces that last.
+            </p>
+          </div>
+          <div class="why-grid">
+            <div class="why-card">
+              <div class="why-icon">🤝</div>
+              <div class="why-title">Direct Deal</div>
+              <p class="why-text">
+                No middlemen. No commissions. You deal directly with the
+                manufacturer for the best value and complete transparency.
+              </p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">⚙️</div>
+              <div class="why-title">Premium Quality</div>
+              <p class="why-text">
+                Every product is engineered with commercial-grade materials
+                designed to withstand heavy daily use and last for years.
+              </p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">🚚</div>
+              <div class="why-title">Doorstep Support</div>
+              <p class="why-text">
+                From delivery to installation and after-sales support — our team
+                is with you every step of the way, at your doorstep.
+              </p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">🛡️</div>
+              <div class="why-title">Secure Handling</div>
+              <p class="why-text">
+                Every order is handled with utmost care. Secure packaging, safe
+                delivery, and full accountability from our end.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA BANNER -->
+      <div class="cta-banner">
+        <div class="container">
+          <div class="cta-banner-inner">
+            <div class="tag">Limited Time Offer</div>
+            <h2>Start Your Fitness Setup Today</h2>
+            <p>
+              Get the best commercial or home gym equipment at factory prices.
+              Talk to our expert now.
+            </p>
+            <div class="cta-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20setting%20up%20my%20gym%20with%20Zfit.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp Us Now
+              </a>
+              <a
+                href="tel:+919999999999"
+                class="btn btn-outline"
+                style="color: #fff; border-color: #fff"
+                >📞 Call Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end home -->
+
+    <!-- COMMERCIAL GYM PAGE -->
+    <div id="page-commercial" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="breadcrumb">
+              <a onclick="navigate('home')">Home</a><span class="sep">›</span
+              ><span>Commercial Gym Equipment</span>
+            </div>
+            <div class="tag">Commercial Grade</div>
+            <h1>
+              <img
+                src="homepageimages/commercialgymhpage.jpg"
+                alt="Commercial Gym Equipment"
+                class="title-img"
+              />
+            </h1>
+
+            <style>
+              .title-img {
+                max-width: 100%; /* makes the image responsive */
+                height: auto; /* maintains aspect ratio */
+                display: block; /* removes extra spacing */
+              }
+            </style>
+            <p>
+              Heavy-duty machines engineered for commercial gyms, fitness
+              centers and athletic performance.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="cat-page-header">
+            <h2>All Products</h2>
+            <span class="prod-count">8 Products Available</span>
+          </div>
+          <div class="prod-grid" id="commercial-grid"></div>
+        </div>
+      </section>
+      <div class="cta-banner">
+        <div class="container">
+          <div class="cta-banner-inner">
+            <h2>Need Custom Gym Setup?</h2>
+            <p>
+              Tell us your space & requirements. We'll suggest the perfect
+              equipment package.
+            </p>
+            <div class="cta-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20commercial%20gym%20equipment.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa"
+                >💬 WhatsApp for Quote</a
+              >
+              <a
+                href="tel:+919999999999"
+                class="btn btn-outline"
+                style="color: #fff; border-color: #fff"
+                >📞 Call Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME FITNESS PAGE -->
+    <div id="page-home-fitness" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="breadcrumb">
+              <a onclick="navigate('home')">Home</a><span class="sep">›</span
+              ><span>Home Fitness</span>
+            </div>
+            <div class="tag">Home Use</div>
+            <h1>
+              <img
+                src="homepageimages/homefitnesshpage.jpeg"
+                alt="Commercial Gym Equipment"
+                class="title-img"
+              />
+            </h1>
+
+            <style>
+              .title-img {
+                max-width: 100%; /* makes the image responsive */
+                height: auto; /* maintains aspect ratio */
+                display: block; /* removes extra spacing */
+              }
+            </style>
+            <p>
+              Transform any room into your personal gym. Compact, effective,
+              premium quality home fitness gear.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="cat-page-header">
+            <h2>All Products</h2>
+            <span class="prod-count">6 Products Available</span>
+          </div>
+          <div class="prod-grid" id="home-fitness-grid"></div>
+        </div>
+      </section>
+      <div class="cta-banner">
+        <div class="container">
+          <div class="cta-banner-inner">
+            <h2>Build Your Home Gym Today</h2>
+            <p>Expert guidance on setting up the perfect home workout space.</p>
+            <div class="cta-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20home%20fitness%20equipment.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa"
+                >💬 WhatsApp for Quote</a
+              >
+              <a
+                href="tel:+919999999999"
+                class="btn btn-outline"
+                style="color: #fff; border-color: #fff"
+                >📞 Call Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCESSORIES PAGE -->
+    <div id="page-accessories" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="breadcrumb">
+              <a onclick="navigate('home')">Home</a><span class="sep">›</span
+              ><span>Accessories</span>
+            </div>
+            <div class="tag">Fitness Accessories</div>
+            <h1>
+              <img
+                src="homepageimages/homefitnessaccessorieshpage.jpg"
+                alt="Commercial Gym Equipment"
+                class="title-img"
+              />
+            </h1>
+
+            <style>
+              .title-img {
+                max-width: 100%; /* makes the image responsive */
+                height: auto; /* maintains aspect ratio */
+                display: block; /* removes extra spacing */
+              }
+            </style>
+            <p>
+              Essential training accessories for every fitness level. Boost
+              performance with the right tools.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="cat-page-header">
+            <h2>All Products</h2>
+            <span class="prod-count">8 Products Available</span>
+          </div>
+          <div class="prod-grid" id="accessories-grid"></div>
+        </div>
+      </section>
+      <div class="cta-banner">
+        <div class="container">
+          <div class="cta-banner-inner">
+            <h2>Gear Up for Training</h2>
+            <p>
+              Quality accessories for better performance and faster results.
+            </p>
+            <div class="cta-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20fitness%20accessories.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa"
+                >💬 WhatsApp for Quote</a
+              >
+              <a
+                href="tel:+919999999999"
+                class="btn btn-outline"
+                style="color: #fff; border-color: #fff"
+                >📞 Call Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAY PARK PAGE -->
+    <div id="page-play-park" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="breadcrumb">
+              <a onclick="navigate('home')">Home</a><span class="sep">›</span
+              ><span>Play Park Equipment</span>
+            </div>
+            <div class="tag">Outdoor Play</div>
+            <h1>
+              <img
+                src="homepageimages/playparkhpage.jpg"
+                alt="Commercial Gym Equipment"
+                class="title-img"
+              />
+            </h1>
+
+            <style>
+              .title-img {
+                max-width: 100%; /* makes the image responsive */
+                height: auto; /* maintains aspect ratio */
+                display: block; /* removes extra spacing */
+              }
+            </style>
+            <p>
+              Durable, safe and exciting outdoor play equipment designed for
+              schools, parks and communities.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="cat-page-header">
+            <h2>All Products</h2>
+            <span class="prod-count">5 Products Available</span>
+          </div>
+          <div class="prod-grid" id="play-park-grid"></div>
+        </div>
+      </section>
+      <div class="cta-banner">
+        <div class="container">
+          <div class="cta-banner-inner">
+            <h2>Design Your Dream Play Park</h2>
+            <p>
+              Custom play park solutions for schools, housing societies and
+              municipal parks.
+            </p>
+            <div class="cta-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20play%20park%20equipment.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa"
+                >💬 WhatsApp for Quote</a
+              >
+              <a
+                href="tel:+919999999999"
+                class="btn btn-outline"
+                style="color: #fff; border-color: #fff"
+                >📞 Call Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOFT PLAY PAGE -->
+    <div id="page-soft-play" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="breadcrumb">
+              <a onclick="navigate('home')">Home</a><span class="sep">›</span
+              ><span>Soft Play</span>
+            </div>
+            <div class="tag">Indoor Kids Play</div>
+            <h1>
+              <img
+                src="homepageimages/softplayhpage.jpg"
+                alt="Commercial Gym Equipment"
+                class="title-img"
+              />
+            </h1>
+
+            <style>
+              .title-img {
+                max-width: 100%; /* makes the image responsive */
+                height: auto; /* maintains aspect ratio */
+                display: block; /* removes extra spacing */
+              }
+            </style>
+            <p>
+              Safe, colourful and engaging indoor soft play stations for
+              children of all ages. Built to spark imagination.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="cat-page-header">
+            <h2>All Products</h2>
+            <span class="prod-count">5 Products Available</span>
+          </div>
+          <div class="prod-grid" id="soft-play-grid"></div>
+        </div>
+      </section>
+      <div class="cta-banner">
+        <div class="container">
+          <div class="cta-banner-inner">
+            <h2>Create a Safe Play World</h2>
+            <p>
+              Perfect for malls, schools, play zones and residential complexes.
+            </p>
+            <div class="cta-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20soft%20play%20stations.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa"
+                >💬 WhatsApp for Quote</a
+              >
+              <a
+                href="tel:+919999999999"
+                class="btn btn-outline"
+                style="color: #fff; border-color: #fff"
+                >📞 Call Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTDOOR FITNESS PAGE -->
+    <div id="page-outdoor" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="breadcrumb">
+              <a onclick="navigate('home')">Home</a><span class="sep">›</span
+              ><span>Outdoor Fitness</span>
+            </div>
+            <div class="tag">Outdoor Equipment</div>
+            <h1>
+              <img
+                src="homepageimages/outdoorfitnesshpage.jpg"
+                alt="Commercial Gym Equipment"
+                class="title-img"
+              />
+            </h1>
+
+            <style>
+              .title-img {
+                max-width: 100%; /* makes the image responsive */
+                height: auto; /* maintains aspect ratio */
+                display: block; /* removes extra spacing */
+              }
+            </style>
+            <p>
+              Robust outdoor fitness stations for parks, societies and public
+              spaces. Weather-resistant, zero maintenance.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="cat-page-header">
+            <h2>All Products</h2>
+            <span class="prod-count">6 Products Available</span>
+          </div>
+          <div class="prod-grid" id="outdoor-grid"></div>
+        </div>
+      </section>
+      <div class="cta-banner">
+        <div class="container">
+          <div class="cta-banner-inner">
+            <h2>Upgrade Your Outdoor Space</h2>
+            <p>
+              Trusted by municipalities, housing societies and schools for
+              durable outdoor fitness.
+            </p>
+            <div class="cta-btns">
+              <a
+                href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20outdoor%20fitness%20equipment.%20Please%20share%20details."
+                target="_blank"
+                class="btn btn-wa"
+                >💬 WhatsApp for Quote</a
+              >
+              <a
+                href="tel:+919999999999"
+                class="btn btn-outline"
+                style="color: #fff; border-color: #fff"
+                >📞 Call Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT DETAIL PAGE -->
+    <div id="page-product" class="page">
+      <div class="page-hero" style="padding-bottom: 40px">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="breadcrumb" id="prod-breadcrumb"></div>
+          </div>
+        </div>
+      </div>
+      <section class="section" style="padding-top: 40px">
+        <div class="container">
+          <div class="prod-detail" id="prod-detail-content"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <span
+              class="logo"
+              style="
+                font-family: &quot;Bebas Neue&quot;, sans-serif;
+                font-size: 2rem;
+                color: #fff;
+                margin-bottom: 12px;
+                display: block;
+                cursor: pointer;
+              "
+              onclick="navigate('home')"
+              >ZFIT</span
+            >
+            <p>
+              Premium Gym, Fitness & Play Park Equipment. Trusted by 500+
+              clients. Direct from manufacturer — no middlemen, no commissions.
+            </p>
+            <div class="footer-social">
+              <a class="soc-btn" href="#" title="Facebook">f</a>
+              <a class="soc-btn" href="#" title="Instagram">📸</a>
+              <a
+                class="soc-btn"
+                href="https://wa.me/919999999999"
+                target="_blank"
+                title="WhatsApp"
+                >💬</a
+              >
+              <a class="soc-btn" href="#" title="YouTube">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Products</h4>
+            <a onclick="navigate('commercial')">Commercial Gym</a>
+            <a onclick="navigate('home-fitness')">Home Fitness</a>
+            <a onclick="navigate('accessories')">Accessories</a>
+            <a onclick="navigate('play-park')">Play Park</a>
+            <a onclick="navigate('soft-play')">Soft Play</a>
+            <a onclick="navigate('outdoor')">Outdoor Fitness</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Zfit</a>
+            <a href="#">Our Projects</a>
+            <a href="#">Testimonials</a>
+            <a href="#">Installation Service</a>
+            <a href="#">Warranty Policy</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="tel:+919999999999">📞 +91 99999 99999</a>
+            <a href="https://wa.me/919999999999" target="_blank"
+              >💬 WhatsApp Us</a
+            >
+            <a href="mailto:info@zfit.in">✉️ info@zfit.in</a>
+            <p
+              style="
+                font-size: 0.78rem;
+                color: #444;
+                margin-top: 8px;
+                line-height: 1.6;
+              "
+            >
+              Mon – Sat: 9am – 7pm<br />Sunday: By Appointment
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            © 2024 Zfit – Gym, Fitness & Play Park Equipments. All rights
+            reserved.
+          </p>
+          <p style="color: #333">Designed for champions</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <a
+      href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20Zfit%20equipment.%20Please%20share%20details."
+      target="_blank"
+      class="float-wa"
+      title="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+    <a href="tel:+919999999999" class="float-call" title="Call Now">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+        />
+      </svg>
+    </a>
+    <script>
+      // ============================================================
+      // DATA
+      // ============================================================
+      const products = {
+        commercial: [
+          {
+            id: "peck-rear-delt",
+            name: "Peck / Rear Delt Machine",
+            emoji: "💪",
+            image: "peck.jpg",
+            desc: "Dual-function peck deck and rear delt machine. Isolate chest and rear shoulder muscles with precision.",
+            features: [
+              "Dual function: Peck Deck + Rear Delt",
+              "Heavy-gauge steel frame",
+              "Adjustable seat & pad positions",
+              "Smooth cable pulley system",
+              "Weight stack with safety pin",
+            ],
+            subcategoriesImage1: "peck.jpg",
+            subcategoriesImage2: "rear.jpg",
+            subcategoriesImage3: "delt.jpg",
+
+            specs: {
+              Material: "Heavy-gauge steel",
+              Coating: "Powder coated",
+              "Weight Stack": "100 kg",
+              "Frame Color": "Black + Chrome",
+              Usage: "Commercial",
+            },
+            usage: "Commercial Gym",
+            badge: "Best Seller",
+          },
+          {
+            id: "dumbbells-weight-plates",
+            name: "Dumbbells & Weight Plates",
+            emoji: "🏋️",
+            image: "rear.jpg",
+            desc: "Professional grade dumbbells and Olympic weight plates for serious strength training.",
+            features: [
+              "Cast iron / rubber coated variants",
+              "Olympic standard sizing",
+              "Anti-roll hex design",
+              "Clear weight markings",
+              "Sold in sets or pairs",
+            ],
+            specs: {
+              Material: "Cast Iron / Rubber",
+              "Available Weight": "2kg – 50kg",
+              Finish: "Rubber Coated / Chrome",
+              Usage: "Home + Commercial",
+            },
+            usage: "Commercial / Home",
+          },
+          {
+            id: "multi-press-machine",
+            name: "Multi Press Machine",
+            emoji: "🔩",
+            desc: "Versatile multi-station press machine for chest, shoulder and tricep training.",
+            features: [
+              "Multi-angle press positions",
+              "Linear bearing technology",
+              "Heavy-duty upholstery",
+              "Adjustable backrest",
+              "Compact commercial footprint",
+            ],
+            specs: {
+              Material: "Steel",
+              "Max User Weight": "180 kg",
+              Resistance: "Plate Loaded",
+              Usage: "Commercial",
+            },
+            usage: "Commercial Gym",
+          },
+          {
+            id: "bicep-tricep-dual",
+            name: "Bicep / Triceps Dual Machine",
+            emoji: "💪",
+            desc: "Double-function machine targeting biceps and triceps separately with independent weight stacks.",
+            features: [
+              "Dual independent weight stacks",
+              "Ergonomic arm pads",
+              "Adjustable seat height",
+              "Bilateral or unilateral training",
+              "Pin-load weight system",
+            ],
+            specs: {
+              Material: "Steel Frame",
+              Upholstery: "Commercial Grade",
+              "Weight Stack": "2 × 75 kg",
+              Usage: "Commercial",
+            },
+            usage: "Commercial Gym",
+            badge: "Popular",
+          },
+          {
+            id: "lat-pull-mid-row",
+            name: "Lat Pull / Mid Row Machine",
+            emoji: "🏋️",
+            desc: "Combine lat pulldown and seated row in one space-saving commercial machine.",
+            features: [
+              "Dual function in one unit",
+              "Cable & pulley system",
+              "Foot brace included",
+              "Multiple grip positions",
+              "Heavy-duty seat pad",
+            ],
+            specs: {
+              Material: "Steel",
+              "Weight Stack": "100 kg",
+              "Cable Type": "Aircraft-grade",
+              Usage: "Commercial",
+            },
+            usage: "Commercial Gym",
+          },
+          {
+            id: "leg-extension-curl",
+            name: "Leg Extension / Prone Leg Curl",
+            emoji: "🦵",
+            desc: "Full leg isolation — quad extension and hamstring curl in one high-performance machine.",
+            features: [
+              "Two-in-one leg training",
+              "Adjustable roller positions",
+              "Biomechanically correct motion arc",
+              "Pin-load weight stack",
+              "Commercial-grade upholstery",
+            ],
+            specs: {
+              Material: "Heavy Steel",
+              "Weight Stack": "75 kg",
+              Adjustments: "Roller + Pad",
+              Usage: "Commercial",
+            },
+            usage: "Commercial Gym",
+          },
+          {
+            id: "stepper-machine",
+            name: "Stepper Machine",
+            emoji: "👣",
+            desc: "Commercial stair stepper for intense cardio and lower body conditioning.",
+            features: [
+              "Independent step pedals",
+              "Digital display: steps, time, calories",
+              "Heavy-duty frame",
+              "Adjustable step height",
+              "Hydraulic resistance",
+            ],
+            specs: {
+              Material: "Steel",
+              Display: "Digital Multi-function",
+              "Max User": "130 kg",
+              Usage: "Commercial",
+            },
+            usage: "Commercial Gym",
+          },
+          {
+            id: "rowing-machine",
+            name: "Rowing Machine",
+            emoji: "🚣",
+            desc: "Full-body rowing machine offering smooth air/magnetic resistance for elite cardio workouts.",
+            features: [
+              "Air or magnetic resistance",
+              "Ergonomic handle & seat",
+              "Foldable for storage",
+              "LCD multi-function display",
+              "Non-slip footrests",
+            ],
+            specs: {
+              Material: "Aluminium + Steel",
+              Resistance: "Air / Magnetic",
+              "Max User": "120 kg",
+              Usage: "Home + Commercial",
+            },
+            usage: "Commercial / Home",
+            badge: "New",
+          },
+        ],
+        "home-fitness": [
+          {
+            id: "upright-bike",
+            name: "Upright Bike",
+            emoji: "🚴",
+            desc: "Smooth, quiet upright exercise bike with multiple resistance levels for effective cardio at home.",
+            features: [
+              "8-level magnetic resistance",
+              "LCD display: speed, distance, time, calories",
+              "Adjustable seat & handlebars",
+              "Non-slip pedals with straps",
+              "Compact & quiet operation",
+            ],
+            specs: {
+              Material: "Steel",
+              Display: "LCD",
+              "Max User": "120 kg",
+              "Resistance Levels": "8",
+              Usage: "Home",
+            },
+            usage: "Home",
+          },
+          {
+            id: "orbitrek",
+            name: "Orbitrek Cross Trainer",
+            emoji: "🏃",
+            desc: "Low-impact elliptical cross trainer offering full-body cardio without stress on joints.",
+            features: [
+              "Full-body elliptical motion",
+              "Magnetic resistance system",
+              "Digital console",
+              "Adjustable stride",
+              "Ergonomic hand grips",
+            ],
+            specs: {
+              Material: "Steel + ABS",
+              Resistance: "Magnetic",
+              Display: "Digital",
+              "Max User": "110 kg",
+              Usage: "Home",
+            },
+            usage: "Home",
+            badge: "Popular",
+          },
+          {
+            id: "recumbent-bike",
+            name: "Recumbent Bike",
+            emoji: "🛋️",
+            desc: "Comfortable recumbent bike with back support — ideal for seniors and rehab fitness.",
+            features: [
+              "Full back support seat",
+              "Step-through frame design",
+              "8-level resistance",
+              "LCD display",
+              "Adjustable pedal straps",
+            ],
+            specs: {
+              Material: "Steel",
+              Resistance: "Magnetic",
+              Display: "LCD",
+              "Max User": "120 kg",
+              Usage: "Home",
+            },
+            usage: "Home",
+          },
+          {
+            id: "spin-bike",
+            name: "Spin Bike",
+            emoji: "🚵",
+            desc: "Studio-quality spin bike for high-intensity cycling workouts at home.",
+            features: [
+              "Heavy flywheel (18–22 kg)",
+              "Adjustable resistance knob",
+              "Racing saddle & drop handlebars",
+              "Cage pedals with toe clips",
+              "Bottle holder included",
+            ],
+            specs: {
+              Flywheel: "18 kg",
+              Frame: "Steel",
+              Adjustments: "4-way seat + handlebar",
+              Usage: "Home + Light Commercial",
+            },
+            usage: "Home / Light Commercial",
+            badge: "Best Seller",
+          },
+          {
+            id: "body-massager",
+            name: "Body Massager & Vibrator",
+            emoji: "💆",
+            desc: "Whole-body vibration massager for muscle recovery, relaxation and improved circulation.",
+            features: [
+              "Variable speed vibration",
+              "Full platform surface",
+              "Non-slip mat",
+              "Easy-grip handrails",
+              "Auto timer function",
+            ],
+            specs: {
+              Material: "Steel + ABS",
+              Speeds: "Multiple",
+              "Max User": "120 kg",
+              Usage: "Home",
+            },
+            usage: "Home",
+          },
+          {
+            id: "kettlebell-set",
+            name: "Kettlebell Set",
+            emoji: "⚙️",
+            desc: "Cast iron kettlebell set for dynamic full-body strength and conditioning workouts.",
+            features: [
+              "Solid cast iron construction",
+              "Wide flat base",
+              "Smooth handle finish",
+              "Available 4 kg to 32 kg",
+              "Sold as set or individual",
+            ],
+            specs: {
+              Material: "Cast Iron",
+              "Weight Range": "4 – 32 kg",
+              Finish: "Powder Coated",
+              Usage: "Home + Commercial",
+            },
+            usage: "Home / Commercial",
+          },
+        ],
+        accessories: [
+          {
+            id: "twister-disc",
+            name: "Twister Disc",
+            emoji: "🌀",
+            desc: "Anti-fatigue waist twister disc for core strengthening and improved balance at home.",
+            features: [
+              "360° rotation",
+              "Non-slip surface",
+              "Massaging acupressure base",
+              "Lightweight & portable",
+              "Suitable all ages",
+            ],
+            specs: {
+              Material: "ABS Plastic",
+              Diameter: "30 cm",
+              "Max User": "100 kg",
+              Usage: "Home",
+            },
+            usage: "Home",
+          },
+          {
+            id: "bungee-trampoline",
+            name: "Bungee Trampoline",
+            emoji: "🎪",
+            desc: "Commercial bungee trampoline system for parks, malls and adventure zones.",
+            features: [
+              "Safety harness system",
+              "Durable bungee cords",
+              "Steel frame structure",
+              "Multiple user size variants",
+              "Professional installation support",
+            ],
+            specs: {
+              Frame: "Galvanized Steel",
+              Cords: "Commercial Bungee",
+              Usage: "Commercial Play Zone",
+            },
+            usage: "Commercial / Play Zone",
+            badge: "Popular",
+          },
+          {
+            id: "pushup-stand",
+            name: "Push-Up Stand",
+            emoji: "💪",
+            desc: "Ergonomic push-up handles that reduce wrist strain and increase muscle activation.",
+            features: [
+              "Ergonomic angled grips",
+              "Non-slip rubber base",
+              "Steel frame",
+              "Compact & portable",
+              "Suitable beginners to pros",
+            ],
+            specs: {
+              Material: "Steel + Rubber",
+              "Weight Limit": "150 kg",
+              Usage: "Home",
+            },
+            usage: "Home",
+          },
+          {
+            id: "boxing-bag",
+            name: "Boxing Bag",
+            emoji: "🥊",
+            desc: "Heavy punching bag filled with professional grade material for power and endurance training.",
+            features: [
+              "Genuine / synthetic leather outer",
+              "Chain and swivel mount",
+              "60 cm – 120 cm variants",
+              "Professional filling",
+              "Hanging hardware included",
+            ],
+            specs: {
+              Material: "Synthetic Leather",
+              Fill: "Fabric + Sand",
+              Weight: "25 – 50 kg",
+              Usage: "Home + Commercial",
+            },
+            usage: "Home / Commercial",
+          },
+          {
+            id: "yoga-mat",
+            name: "Yoga Mat",
+            emoji: "🧘",
+            desc: "Premium non-slip yoga mat with alignment lines, ideal for yoga, Pilates and floor workouts.",
+            features: [
+              "6mm thickness for joint support",
+              "Non-slip both sides",
+              "Easy-clean TPE material",
+              "Alignment guide printed",
+              "Carry strap included",
+            ],
+            specs: {
+              Material: "TPE / NBR",
+              Thickness: "6 mm",
+              Size: "183 × 61 cm",
+              Usage: "Home + Studio",
+            },
+            usage: "Home / Studio",
+          },
+          {
+            id: "skipping-rope",
+            name: "Skipping Rope",
+            emoji: "🪢",
+            desc: "Speed skipping rope with ball-bearing handles for smooth, fast rotations.",
+            features: [
+              "Ball-bearing swivel handles",
+              "Adjustable steel cable",
+              "Foam grip handles",
+              "Suitable all fitness levels",
+              "Lightweight",
+            ],
+            specs: {
+              Material: "Steel Cable + PVC",
+              Handles: "Ball Bearing",
+              Length: "Adjustable",
+              Usage: "Home + Commercial",
+            },
+            usage: "Home / Commercial",
+          },
+          {
+            id: "exercise-mat",
+            name: "Exercise Mat",
+            emoji: "🟦",
+            desc: "Thick exercise mat for floor workouts, stretching and bodyweight training.",
+            features: [
+              "20mm high-density foam",
+              "Non-slip bottom",
+              "Washable surface",
+              "Foldable design",
+              "Includes carry handle",
+            ],
+            specs: {
+              Material: "NBR Foam",
+              Thickness: "20 mm",
+              Size: "180 × 60 cm",
+              Usage: "Home + Studio",
+            },
+            usage: "Home / Studio",
+          },
+          {
+            id: "karla-kattai",
+            name: "Karla Kattai (Indian Club)",
+            emoji: "🪄",
+            desc: "Traditional Indian club (Karla Kattai) for shoulder mobility, grip strength and ancient warrior training.",
+            features: [
+              "Solid hardwood construction",
+              "Traditional shape & weight",
+              "Multiple weights available",
+              "Natural wood finish",
+              "Authentic training tool",
+            ],
+            specs: {
+              Material: "Hardwood",
+              "Weight Range": "1 – 5 kg",
+              Finish: "Natural / Lacquered",
+              Usage: "Home + Commercial",
+            },
+            usage: "Home / Commercial",
+            badge: "Unique",
+          },
+        ],
+        "play-park": [
+          {
+            id: "revolving-platform",
+            name: "Revolving Platform",
+            emoji: "🌐",
+            desc: "Durable steel revolving platform for parks — safe, smooth rotation loved by children.",
+            features: [
+              "Heavy-gauge galvanized steel",
+              "Sealed ball-bearing rotation",
+              "Anti-rust coating",
+              "Safety hand grips",
+              "Multiple sizes available",
+            ],
+            specs: {
+              Material: "Galvanized Steel",
+              Finish: "Powder Coated",
+              "Max Load": "200 kg",
+              Usage: "Outdoor Park",
+            },
+            usage: "Outdoor Park",
+          },
+          {
+            id: "rotating-wheel-spinner",
+            name: "Rotating Wheel Spinner",
+            emoji: "☸️",
+            desc: "Fun rotating spinner wheel for fine motor development and pure playground excitement.",
+            features: [
+              "Stainless steel axle",
+              "Smooth rotation",
+              "Weatherproof coating",
+              "Vibrant colour options",
+              "Compact footprint",
+            ],
+            specs: {
+              Material: "Steel + HDPE",
+              "Max Load": "80 kg",
+              Finish: "Powder Coated",
+              Usage: "Outdoor Park",
+            },
+            usage: "Outdoor Park",
+          },
+          {
+            id: "revolving-bird-ride",
+            name: "Revolving Bird Ride",
+            emoji: "🦅",
+            desc: "Whimsical bird-themed revolving ride for younger children, safe and visually appealing.",
+            features: [
+              "Bird character design",
+              "Slow safe rotation",
+              "FRP + steel construction",
+              "Non-toxic paint",
+              "Seat belts on larger variants",
+            ],
+            specs: {
+              Material: "FRP + Steel",
+              Design: "Bird Themed",
+              "Age Group": "2 – 8 years",
+              Usage: "Outdoor / Indoor Park",
+            },
+            usage: "Outdoor / Indoor Park",
+            badge: "Kids Favourite",
+          },
+          {
+            id: "safari-ride",
+            name: "Safari Ride",
+            emoji: "🦁",
+            desc: "Themed safari animal ride for adventure play zones and parks — roaring fun for kids.",
+            features: [
+              "Safari animal design",
+              "Spring or mechanical ride action",
+              "FRP moulded body",
+              "UV & weather resistant",
+              "Multiple animal themes",
+            ],
+            specs: {
+              Material: "FRP + Steel",
+              Theme: "Safari Animals",
+              "Age Group": "3 – 10 years",
+              Usage: "Outdoor / Indoor Park",
+            },
+            usage: "Play Zone / Park",
+          },
+          {
+            id: "horse-merry-go-round",
+            name: "Horse Merry-Go-Round",
+            emoji: "🎠",
+            desc: "Classic merry-go-round with horse seats, bringing timeless joy to every playground.",
+            features: [
+              "4 or 6 horse seats",
+              "Central hub rotation",
+              "Sealed bearing",
+              "Galvanized steel frame",
+              "Powder-coated finish",
+            ],
+            specs: {
+              Material: "Galvanized Steel",
+              Seats: "4 or 6",
+              "Max Load": "300 kg",
+              Finish: "Powder Coated",
+            },
+            usage: "Outdoor Park",
+            badge: "Classic",
+          },
+        ],
+        "soft-play": [
+          {
+            id: "training-camp",
+            name: "Training Camp Play Station",
+            emoji: "🏕️",
+            desc: "Action-packed training camp themed soft play station with climbing, sliding and crawling zones.",
+            features: [
+              "Military/adventure theme",
+              "Safe foam-padded structure",
+              "Multi-activity zones",
+              "Vivid vinyl-coated surfaces",
+              "For ages 2–12",
+            ],
+            specs: {
+              Material: "Foam + Steel Frame",
+              Theme: "Training Camp",
+              "Age Group": "2 – 12 years",
+              Usage: "Indoor Play Zone",
+            },
+            usage: "Indoor / Mall",
+          },
+          {
+            id: "sunflower-play",
+            name: "Sunflower Play Station",
+            emoji: "🌻",
+            desc: "Bright, cheerful sunflower-themed soft play unit bringing colour and joy to indoor spaces.",
+            features: [
+              "Sunflower petal design",
+              "Soft foam climbing",
+              "Slide included",
+              "Safe rounded edges",
+              "Non-toxic materials",
+            ],
+            specs: {
+              Material: "Foam + Vinyl",
+              Theme: "Sunflower",
+              "Age Group": "1 – 8 years",
+              Usage: "Indoor Play Zone",
+            },
+            usage: "Indoor Play Zone",
+          },
+          {
+            id: "tunnel-multi-play",
+            name: "Tunnel Multi Play Station",
+            emoji: "🕳️",
+            desc: "Exciting multi-level soft play structure with tunnels, tubes, slides and ball pits.",
+            features: [
+              "Multilevel structure",
+              "Colour crawl tunnels",
+              "Integrated ball pit",
+              "Foam padded surfaces",
+              "Custom size available",
+            ],
+            specs: {
+              Material: "Foam + Steel + Vinyl",
+              Levels: "2 – 3",
+              "Age Group": "2 – 10 years",
+              Usage: "Indoor Play Zone",
+            },
+            usage: "Indoor Play Zone",
+            badge: "Best Seller",
+          },
+          {
+            id: "kids-multi-play",
+            name: "Kids Multi Play Station",
+            emoji: "🏰",
+            desc: "Complete kids play station with themed slides, climbing walls, nets and activity panels.",
+            features: [
+              "All-in-one play structure",
+              "Climbing wall + net",
+              "Themed panels",
+              "Interactive activity boards",
+              "Anti-bacterial coating",
+            ],
+            specs: {
+              Material: "HDPE + Steel + Foam",
+              Theme: "Customisable",
+              "Age Group": "3 – 12 years",
+              Usage: "Indoor Play Zone / School",
+            },
+            usage: "School / Mall",
+          },
+          {
+            id: "spacecraft-play",
+            name: "Dual Spacecraft Play Station",
+            emoji: "🚀",
+            desc: "Out-of-this-world dual spacecraft themed soft play adventure for aspiring young astronauts.",
+            features: [
+              "Space/rocket theme",
+              "Two spacecraft pods",
+              "Connecting tunnel",
+              "Digital print graphics",
+              "LED accent lighting (optional)",
+            ],
+            specs: {
+              Material: "Foam + Vinyl + Steel",
+              Theme: "Space / Spacecraft",
+              "Age Group": "2 – 12 years",
+              Usage: "Indoor Play Zone",
+            },
+            usage: "Indoor Play Zone",
+            badge: "New",
+          },
+        ],
+        outdoor: [
+          {
+            id: "wall-climber",
+            name: "Wall Climber",
+            emoji: "🧗",
+            desc: "Outdoor climbing wall for schools, parks and housing societies to build strength and coordination.",
+            features: [
+              "Weather-resistant panels",
+              "Multiple climbing hold styles",
+              "Anti-slip texture",
+              "Galvanized steel frame",
+              "Safety matting optional",
+            ],
+            specs: {
+              Material: "HDPE Panels + Steel",
+              Height: "2 – 4 m",
+              "Max User": "100 kg",
+              Usage: "Outdoor",
+            },
+            usage: "Outdoor Park / School",
+          },
+          {
+            id: "5-station-unit",
+            name: "Outdoor Fitness 5-Station Unit",
+            emoji: "🏋️",
+            desc: "All-in-one 5-station outdoor gym unit combining pull-ups, dips, push and stretch functions.",
+            features: [
+              "5 exercise stations",
+              "Galvanized steel frame",
+              "Anti-rust UV coating",
+              "No maintenance required",
+              "Custom configurations",
+            ],
+            specs: {
+              Material: "Galvanized Steel",
+              Stations: "5",
+              "Max Load": "120 kg per station",
+              Warranty: "5 years frame",
+            },
+            usage: "Outdoor / Park",
+            badge: "Best Seller",
+          },
+          {
+            id: "outdoor-rower",
+            name: "Outdoor Rower",
+            emoji: "🚣",
+            desc: "Heavy-duty outdoor rowing machine built for parks and public fitness spaces.",
+            features: [
+              "All-weather construction",
+              "Smooth glide seat",
+              "Air resistance mechanism",
+              "Ergonomic handle",
+              "Anchored base mount",
+            ],
+            specs: {
+              Material: "Galvanized Steel + Stainless",
+              Finish: "UV Powder Coat",
+              "Max User": "120 kg",
+              Usage: "Outdoor Park",
+            },
+            usage: "Outdoor / Park",
+          },
+          {
+            id: "shoulder-wheel",
+            name: "Shoulder Wheel",
+            emoji: "🔄",
+            desc: "Outdoor shoulder wheel for range-of-motion rehabilitation and upper body mobility.",
+            features: [
+              "360° smooth rotation",
+              "Multiple grip positions",
+              "Height-adjustable post",
+              "Stainless hardware",
+              "Anti-rust coating",
+            ],
+            specs: {
+              Material: "Stainless + Galvanized Steel",
+              Height: "Adjustable",
+              Usage: "Outdoor Park / Rehab",
+            },
+            usage: "Outdoor / Rehab",
+          },
+          {
+            id: "stepper-twister",
+            name: "Stepper & Twister Combo",
+            emoji: "🌀",
+            desc: "Combined outdoor stepper and waist twister unit for lower body and core conditioning.",
+            features: [
+              "Dual function unit",
+              "Independent stepper pedals",
+              "Waist twisting disc",
+              "No electricity required",
+              "Sealed bearing",
+            ],
+            specs: {
+              Material: "Galvanized Steel",
+              Functions: "Stepper + Twister",
+              "Max User": "120 kg",
+              Usage: "Outdoor Park",
+            },
+            usage: "Outdoor Park",
+          },
+          {
+            id: "triple-twister",
+            name: "Triple Twister",
+            emoji: "🔀",
+            desc: "Triple waist twister outdoor station — three users can exercise simultaneously in parks.",
+            features: [
+              "3-user simultaneous use",
+              "Independent twist plates",
+              "Sealed ball bearings",
+              "Anti-rust galvanized frame",
+              "Low maintenance",
+            ],
+            specs: {
+              Material: "Galvanized Steel",
+              Users: "3 simultaneous",
+              "Max Load": "120 kg each",
+              Usage: "Outdoor Park",
+            },
+            usage: "Outdoor Park",
+            badge: "Popular",
+          },
+        ],
+      };
+
+      // ============================================================
+      // LOGIC
+      // ============================================================
+      const WA = "919999999999";
+      const PHONE = "+919999999999";
+
+      // Featured: pick 2 from each category
+      const featured = [
+        products.commercial[0],
+        products.commercial[3],
+        products["home-fitness"][3],
+        products["home-fitness"][1],
+        products.accessories[3],
+        products["play-park"][4],
+        products["soft-play"][2],
+        products.outdoor[1],
+      ];
+
+      const categoryMeta = {
+        commercial: { label: "Commercial Gym Equipment", page: "commercial" },
+        "home-fitness": { label: "Home Fitness", page: "home-fitness" },
+        accessories: { label: "Accessories", page: "accessories" },
+        "play-park": { label: "Play Park Equipment", page: "play-park" },
+        "soft-play": { label: "Soft Play", page: "soft-play" },
+        outdoor: { label: "Outdoor Fitness", page: "outdoor" },
+      };
+
+      function getCategoryForProduct(id) {
+        for (const [cat, prods] of Object.entries(products)) {
+          if (prods.find((p) => p.id === id)) return cat;
+        }
+        return "commercial";
+      }
+
+      function waMsg(name) {
+        return `Hi%2C%20I%27m%20interested%20in%20${encodeURIComponent(name)}.%20Please%20share%20details.`;
+      }
+
+      function buildCard(p, catKey) {
+        return `
+        <div class="prod-card" onclick="showProduct('${p.id}','${catKey || getCategoryForProduct(p.id)}')">
+          <div class="prod-img-wrap">
+            <img src="./images/${p.image}" alt="${p.name}">
+            ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ""}
+          </div>
+          <div class="prod-body">
+            <div class="prod-name">${p.name}</div>
+            <div class="prod-desc">${p.desc}</div>
+            <div class="prod-actions">
+              <a href="https://wa.me/${WA}?text=${waMsg(p.name)}" target="_blank" class="btn btn-wa" onclick="event.stopPropagation()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Get Quote
+              </a>
+              <a href="tel:${PHONE}" class="btn btn-call" onclick="event.stopPropagation()">📞 Call</a>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      function renderGrid(gridId, catKey) {
+        const el = document.getElementById(gridId);
+        if (!el) return;
+        el.innerHTML = products[catKey].map((p) => buildCard(p, catKey)).join("");
+      }
+
+      function renderFeatured() {
+        const el = document.getElementById("featuredScroll");
+        if (!el) return;
+        el.innerHTML = featured.map((p) => buildCard(p)).join("");
+      }
+
+      function showProduct(id, catKey) {
+        const cat = catKey || getCategoryForProduct(id);
+        const p = products[cat].find((p) => p.id === id);
+        if (!p) return;
+
+        const catLabel = categoryMeta[cat]?.label || cat;
+
+        document.getElementById("prod-breadcrumb").innerHTML = `
+          <a onclick="navigate('home')">Home</a>
+          <span class="sep">›</span>
+          <a onclick="navigate('${cat}')">${catLabel}</a>
+          <span class="sep">›</span>
+          <span>${p.name}</span>
+        `;
+
+        const specRows = Object.entries(p.specs || {})
+          .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
+          .join("");
+        const featureItems = (p.features || []).map((f) => `<li>${f}</li>`).join("");
+
+        const thumbs = [p.subcategoriesImage1, p.subcategoriesImage2, p.subcategoriesImage3]
+          .filter(Boolean)
+          .map((img, idx) => `<img src="./images/${img}" class="prod-thumb ${idx === 0 ? "active" : ""}" onclick="updateMainImg(this)" alt="${p.name}">`)
+          .join("");
+
+        document.getElementById("prod-detail-content").innerHTML = `
+          <div class="prod-gallery">
+            <img src="./images/${p.image}" id="mainProdImg" style="height:400px" title="${p.name}" alt="${p.name}">
+            <div class="prod-thumbs">
+              ${thumbs}
+            </div>
+          </div>
+          
+          <div class="prod-info">
+            <span class="prod-cat">${catLabel}</span>
+            ${p.badge ? `<span class="tag">${p.badge}</span>` : ""}
+            <h1>${p.name}</h1>
+            <p class="prod-long-desc">${p.desc} Built to Zfit's premium standards — engineered for durability, performance and long-term reliability. Available for ${p.usage || "Home & Commercial"} use.</p>
+            
+            <div style="margin-bottom:8px"><span class="subheading" style="font-size:.75rem;color:var(--muted)">Key Features</span></div>
+            <ul class="features-list">${featureItems}</ul>
+            
+            <div style="margin-bottom:8px"><span class="subheading" style="font-size:.75rem;color:var(--muted)">Specifications</span></div>
+            <table class="specs-table"><tbody>${specRows}</tbody></table>
+            
+            <div style="margin-bottom:8px"><span class="subheading" style="font-size:.75rem;color:var(--muted)">Usage</span></div>
+            <p style="font-size:.9rem;color:#bbb;margin-bottom:28px">✅ Ideal for: ${p.usage || "Home & Commercial"}</p>
+            
+            <div class="prod-cta-box">
+              <a href="https://wa.me/${WA}?text=${waMsg(p.name)}" target="_blank" class="btn btn-wa pulse" style="justify-content:center;font-size:1rem;padding:16px 24px">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Get Quote on WhatsApp
+              </a>
+              <a href="tel:${PHONE}" class="btn btn-red" style="justify-content:center;font-size:1rem;padding:16px 24px">
+                📞 Call Now for Best Price
+              </a>
+              <p>🔒 No spam. Instant response. Direct factory price.</p>
+            </div>
+          </div>
+        `;
+        navigate("product");
+      }
+
+      function updateMainImg(thumb) {
+        document.getElementById("mainProdImg").src = thumb.src;
+        document.querySelectorAll(".prod-thumb").forEach((t) => t.classList.remove("active"));
+        thumb.classList.add("active");
+      }
+
+      const pageMap = {
+        home: "page-home",
+        commercial: "page-commercial",
+        "home-fitness": "page-home-fitness",
+        accessories: "page-accessories",
+        "play-park": "page-play-park",
+        "soft-play": "page-soft-play",
+        outdoor: "page-outdoor",
+        product: "page-product",
+      };
+
+      function navigate(page, event) {
+        if (event) event.preventDefault();
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        const el = document.getElementById(pageMap[page]);
+        if (el) {
+          el.classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        // Update active nav link
+        document.querySelectorAll(".nav-links a").forEach((a) => {
+          a.classList.toggle("active-link", a.dataset.page === page);
+        });
+        return false;
+      }
+
+      function toggleMobile() {
+        const menu = document.getElementById("mobileMenu");
+        if (menu) menu.classList.toggle("open");
+      }
+
+      // ============================================================
+      // INIT
+      // ============================================================
+      document.addEventListener("DOMContentLoaded", () => {
+        renderFeatured();
+        renderGrid("commercial-grid", "commercial");
+        renderGrid("home-fitness-grid", "home-fitness");
+        renderGrid("accessories-grid", "accessories");
+        renderGrid("play-park-grid", "play-park");
+        renderGrid("soft-play-grid", "soft-play");
+        renderGrid("outdoor-grid", "outdoor");
+
+        // Prevent default on all nav links
+        document.querySelectorAll(".nav-links a, .mobile-menu a").forEach((a) => {
+          a.addEventListener("click", (e) => e.preventDefault());
+        });
+      });
+    </script>
+  </body>
+</html>
